@@ -1,20 +1,42 @@
-import { HOME_USER } from "@/constant/data";
-import images from "@/constant/images";
-import { styled } from "nativewind";
-import { Image, Text, View } from "react-native";
-import { SafeAreaView as RnSafeAreaView } from "react-native-safe-area-context";
+import {
+  GiftBalance,
+  GiftHeader,
+  MemberCard,
+  QuickActions,
+} from "@/components/home/GiftHomeOverview";
+import { useAppTheme } from "@/components/common/AppTheme";
+import {
+  GiftAlert,
+  GiftCardStats,
+} from "@/components/home/GiftHomeSections";
+import { HelpCard, PeopleSection } from "@/components/common/SharedSections";
+import GiftShopSection from "@/components/common/GiftShopSection";
+import { ScrollView, StyleSheet } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-const SafeAreaView = styled(RnSafeAreaView);
-
-export default function App() {
+export default function HomeScreen() {
+  const { colors } = useAppTheme();
   return (
-    <SafeAreaView className="flex-1 p-5 bg-background">
-      <View className="home-header">
-        <View className="home-user">
-          <Image source={images.avatar} className="home-avatar" />
-          <Text className="home-user-name">{HOME_USER.name}</Text>
-        </View>
-      </View>
+    <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]} edges={["top", "left", "right"]}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.content}
+      >
+        <GiftHeader />
+        <GiftBalance />
+        <MemberCard />
+        <QuickActions />
+        <GiftAlert />
+        <PeopleSection />
+        <GiftCardStats />
+        <GiftShopSection />
+        <HelpCard />
+      </ScrollView>
     </SafeAreaView>
   );
 }
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: "#fff" },
+  content: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 60 },
+});

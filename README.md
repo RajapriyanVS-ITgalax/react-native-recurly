@@ -19,6 +19,25 @@ This is an [Expo](https://expo.dev) project created with [`create-expo-app`](htt
 If NativeWind styles are missing after changing its configuration, restart Metro with
 `npx expo start --clear`.
 
+Choose Light or Dark under Profile > Appearance. The choice is saved on the device.
+
+On launch, a recreated gift box opens and reveals the logo and tagline before
+showing the supplied artwork and opening Home. Reduced-motion settings skip the
+animation. Deep links still open their requested screen. Native splash configuration
+changes require a new build; Expo Go does not fully reflect them.
+
+Profile edits are demo-only and saved unencrypted on the device, not to an
+account. Do not enter sensitive personal information; photo editing and
+phone/email verification are not implemented.
+
+Screens and navigation routes live in `app/`. Tab-specific UI lives in
+`components/home/`, `components/my-cards/`, `components/send-gift/`, and
+`components/profile/`; components shared across tabs and the tab bar live in
+`components/common/`. The shared shop section is used by Home and Shops.
+Unimplemented actions are marked unavailable rather than opening a fake flow.
+
+Wallet cards use representative demo photos from Pexels: [food](https://www.pexels.com/photo/seafood-meal-on-a-plate-19835566/), [steak](https://www.pexels.com/photo/a-plate-of-food-with-a-steak-and-vegetables-27439945/), [shopping](https://www.pexels.com/photo/photo-of-shopping-mall-2767756/), [spa](https://www.pexels.com/photo/rolled-towels-by-a-swimming-pool-19533217/), [Fiji](https://www.pexels.com/photo/tropical-fiji-beach-with-palm-trees-and-ocean-view-33715472/), and [rice](https://www.pexels.com/photo/rice-served-in-a-restaurant-19120336/). See the [Pexels license](https://www.pexels.com/license/).
+
 In the output, you'll find options to open the app in a
 
 - [development build](https://docs.expo.dev/develop/development-builds/introduction/)

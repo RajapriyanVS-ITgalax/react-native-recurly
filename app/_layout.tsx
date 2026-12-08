@@ -1,10 +1,16 @@
 import "@/global.css";
+import { AppThemeProvider } from "@/components/common/AppTheme";
+import { ProfileProvider } from "@/components/common/ProfileContext";
+import StartupSplash from "@/components/common/StartupSplash";
 import { useFonts } from "expo-font";
-import { SplashScreen, Stack } from "expo-router";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { useEffect } from "react";
 
+void SplashScreen.preventAutoHideAsync().catch((error) => console.error("Could not hold native splash screen", error));
+
 export default function RootLayout() {
-  const [fontsLoaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     "sans-light": require("../assets/fonts/PlusJakartaSans-Light.ttf"),
     "sans-regular": require("../assets/fonts/PlusJakartaSans-Regular.ttf"),
     "sans-medium": require("../assets/fonts/PlusJakartaSans-Medium.ttf"),
@@ -13,12 +19,18 @@ export default function RootLayout() {
     "sans-extrabold": require("../assets/fonts/PlusJakartaSans-ExtraBold.ttf"),
   });
   useEffect(() => {
-    if (fontsLoaded) {
-      SplashScreen.hideAsync();
-    }
-  });
-  if (!fontsLoaded) {
+    if (fontError) console.error("Could not load app fonts", fontError);
+  }, [fontError]);
+  if (!fontsLoaded && !fontError) {
     return null;
   }
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <AppThemeProvider>
+      <ProfileProvider>
+        <StartupSplash>
+          <Stack initialRouteName="(tabs)" screenOptions={{ headerShown: false }} />
+        </StartupSplash>
+      </ProfileProvider>
+    </AppThemeProvider>
+  );
 }

@@ -1,63 +1,17 @@
-import { tabs } from "@/constant/data";
-import { colors, components } from "@/constant/theme";
-import clsx from "clsx";
+import GiftTabBar from "@/components/common/GiftTabBar";
+import { ShopFavoritesProvider } from "@/components/common/GiftShopSection";
 import { Tabs } from "expo-router";
-import { Image, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const TabBar = components.tabBar;
-
-const TabIcon = ({ focused, icon }: TabIconProps) => {
+export default function TabsLayout() {
   return (
-    <View className={clsx("tabs-pill", focused && "tabs-active")}>
-      <Image source={icon} resizeMode="contain" className="tabs-glyph" />
-    </View>
+    <ShopFavoritesProvider>
+      <Tabs initialRouteName="index" screenOptions={{ headerShown: false }} tabBar={(props) => <GiftTabBar {...props} />}>
+        <Tabs.Screen name="index" options={{ title: "Home" }} />
+        <Tabs.Screen name="my-cards" options={{ title: "My cards" }} />
+        <Tabs.Screen name="send-gift" options={{ title: "Send gift" }} />
+        <Tabs.Screen name="shops" options={{ title: "Shops" }} />
+        <Tabs.Screen name="profile" options={{ title: "Profile" }} />
+      </Tabs>
+    </ShopFavoritesProvider>
   );
-};
-
-const TabsLayout = () => {
-  const insets = useSafeAreaInsets();
-
-  return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarShowLabel: false,
-        tabBarStyle: {
-          position: "absolute",
-          bottom: Math.max(insets.bottom, TabBar.horizontalInset),
-          height: TabBar.height,
-          borderRadius: TabBar.radius,
-          marginHorizontal: TabBar.horizontalInset,
-          paddingVertical: TabBar.itemPaddingVertical,
-          backgroundColor: colors.primary,
-          borderTopWidth: 0,
-          elevation: 0,
-        },
-        tabBarItemStyle: {
-          paddingVertical: TabBar.height / 2 - TabBar.iconFrame / 1.6,
-        },
-        tabBarIconStyle: {
-          width: TabBar.iconFrame,
-          alignItems: "center",
-          height: TabBar.iconFrame,
-        },
-      }}
-    >
-      {tabs.map(({ name, title, icon }) => (
-        <Tabs.Screen
-          key={name}
-          name={name}
-          options={{
-            title,
-            tabBarIcon: ({ focused }) => (
-              <TabIcon focused={focused} icon={icon} />
-            ),
-          }}
-        />
-      ))}
-    </Tabs>
-  );
-};
-
-export default TabsLayout;
+}
