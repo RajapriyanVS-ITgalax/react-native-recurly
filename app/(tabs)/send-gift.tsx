@@ -2,9 +2,12 @@ import { useAppTheme } from "@/components/common/AppTheme";
 import AddContactModal, {
   type AppContact,
 } from "@/components/send-gift/AddContactModal";
+import { useRecipient } from "@/components/send-gift/RecipientContext";
+import { demoPeople } from "@/constant/demoPeople";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Contacts from "expo-contacts";
+import { router } from "expo-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -20,17 +23,6 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const appContactsKey = "send-gift-contacts";
-const demoPeople = [
-  { name: "Ana Koroi", color: "#448758" },
-  { name: "Josefa Ravuvu", color: "#c6462b" },
-  { name: "Litia Vula", color: "#70449b" },
-  { name: "Mere Tuilagi", color: "#2188a2" },
-  { name: "Priya Lal", color: "#a47718" },
-  { name: "Rajesh Kumar", color: "#2764b1" },
-  { name: "Sami Naidu", color: "#168a80" },
-  { name: "Sera Waqa", color: "#a63669" },
-];
-
 function isAppContact(value: unknown): value is AppContact {
   if (!value || typeof value !== "object") return false;
   const contact = value as Record<string, unknown>;
@@ -44,6 +36,7 @@ function isAppContact(value: unknown): value is AppContact {
 
 export default function SendGiftScreen() {
   const { colors } = useAppTheme();
+  const { setRecipient } = useRecipient();
   const [contacts, setContacts] = useState<Contacts.ExistingContact[]>([]);
   const [query, setQuery] = useState("");
   const [state, setState] = useState<
@@ -270,14 +263,17 @@ export default function SendGiftScreen() {
                 { color: colors.muted },
               ]}
             >
-              ON EGIFT · DEMO · {filteredDemoPeople.length}
-            </Text>
-            <Text style={[styles.message, { color: colors.muted }]}>
-              Example contacts only; eGift account matching is not connected.
+              ON EGIFT · {filteredDemoPeople.length}
             </Text>
             {filteredDemoPeople.map((person) => (
-              <View
+              <Pressable
                 key={person.name}
+                accessibilityRole="button"
+                accessibilityLabel={`Open conversation with                 ${person.name}`}
+                onPress={() => {
+                                  setRecipient({ id: `demo:${person.name}`, name: person.name, phone: person.phone, color: person.color });
+                  router.push("/conversation");
+                }}
                 style={[styles.row, { borderBottomColor: colors.border }]}
               >
                 <View
@@ -295,10 +291,10 @@ export default function SendGiftScreen() {
                     {person.name}
                   </Text>
                   <Text style={[styles.number, { color: colors.muted }]}>
-                    Demo contact
+                    {person.phone}
                   </Text>
                 </View>
-              </View>
+              </Pressable>
             ))}
             <Text
               style={[
@@ -342,8 +338,14 @@ export default function SendGiftScreen() {
             ) : null}
             {storageState === "ready"
               ? filteredAppContacts.map((person) => (
-                  <View
+                  <Pressable
                     key={person.id}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Open conversation with ${person.name}`}
+                    onPress={() => {
+                      setRecipient({ id: `app:${person.id}`, name: person.name, phone: person.phone });
+                      router.push("/conversation");
+                    }}
                     style={[styles.row, { borderBottomColor: colors.border }]}
                   >
                     <View
@@ -369,7 +371,7 @@ export default function SendGiftScreen() {
                         {person.phone}
                       </Text>
                     </View>
-                  </View>
+                  </Pressable>
                 ))
               : null}
             {Platform.OS === "web" ? (
@@ -432,9 +434,6 @@ export default function SendGiftScreen() {
                     settings, then refresh.
                   </Text>
                 ) : null}
-                <Text style={[styles.message, { color: colors.muted }]}>
-                  Gift sending and account matching are not available yet.
-                </Text>
                 {filteredContacts.length === 0 ? (
                   <Text style={[styles.empty, { color: colors.muted }]}>
                     {query.trim()
@@ -459,7 +458,15 @@ export default function SendGiftScreen() {
             .filter(Boolean)
             .join(" · ");
           return (
-            <View style={[styles.row, { borderBottomColor: colors.border }]}>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`Open conversation with ${name}`}
+              onPress={() => {
+                setRecipient({ id: `phone:${item.id}`, name, phone: item.phoneNumbers?.find((phone) => phone.number?.trim())?.number });
+                router.push("/conversation");
+              }}
+              style={[styles.row, { borderBottomColor: colors.border }]}
+            >
               <View
                 style={[styles.avatar, { backgroundColor: colors.secondary }]}
               >
@@ -475,7 +482,7 @@ export default function SendGiftScreen() {
                   {numbers}
                 </Text>
               </View>
-            </View>
+            </Pressable>
           );
         }}
       />

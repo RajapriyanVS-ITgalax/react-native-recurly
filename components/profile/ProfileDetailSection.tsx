@@ -1,7 +1,9 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useAppTheme } from "@/components/common/AppTheme";
+import { router } from "expo-router";
+import type { Href } from "expo-router";
 import type { ComponentProps } from "react";
-import { StyleSheet, Switch, Text, View } from "react-native";
+import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
 
 export type ProfileDetail = {
   label: string;
@@ -9,6 +11,7 @@ export type ProfileDetail = {
   icon: ComponentProps<typeof Ionicons>["name"];
   iconBackground?: string;
   showSwitch?: boolean;
+  href?: Href;
 };
 
 export default function ProfileDetailSection({ title, items }: { title: string; items: ProfileDetail[] }) {
@@ -18,7 +21,7 @@ export default function ProfileDetailSection({ title, items }: { title: string; 
       <Text style={[styles.heading, { color: colors.muted }]}>{title}</Text>
       <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         {items.map((item, index) => (
-          <View key={item.label} style={[styles.row, index > 0 && styles.separator, index > 0 && { borderTopColor: colors.border }]}>
+          <Pressable key={item.label} accessibilityRole={item.href ? "button" : undefined} disabled={!item.href} onPress={() => item.href && router.push(item.href)} style={[styles.row, index > 0 && styles.separator, index > 0 && { borderTopColor: colors.border }]}>
             <View style={[styles.icon, { backgroundColor: mode === "dark" ? colors.secondary : item.iconBackground ?? "#edf3f5" }]}>
               <Ionicons name={item.icon} size={20} color={colors.text} />
             </View>
@@ -28,8 +31,8 @@ export default function ProfileDetailSection({ title, items }: { title: string; 
             </View>
             {item.showSwitch ? (
               <Switch accessibilityLabel={`${item.label}: not configured in demo`} disabled value={false} />
-            ) : null}
-          </View>
+            ) : item.href ? <Ionicons name="chevron-forward" size={20} color={colors.muted} /> : null}
+          </Pressable>
         ))}
       </View>
     </View>
