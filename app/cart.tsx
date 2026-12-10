@@ -100,7 +100,7 @@ export default function CartScreen() {
         })}
 
         <View style={[styles.panel, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          <View style={styles.sectionHeading}><Ionicons name="ribbon-outline" size={22} color={colors.accent} /><View style={styles.itemCopy}><Text style={[styles.sectionTitle, { color: colors.text }]}>Use reward points</Text><Text style={[styles.itemMeta, { color: colors.muted }]}>Rewards are unavailable in this demo.</Text></View></View>
+          <Pressable accessibilityRole="button" onPress={() => router.push("/rewards/redeem")} style={styles.sectionHeading}><Ionicons name="ribbon-outline" size={22} color={colors.accent} /><View style={styles.itemCopy}><Text style={[styles.sectionTitle, { color: colors.text }]}>Use reward points</Text><Text style={[styles.itemMeta, { color: colors.muted }]}>12,480 pts available</Text></View><Ionicons name="chevron-forward" size={20} color={colors.muted} /></Pressable>
         </View>
         <View style={[styles.panel, { backgroundColor: colors.surface, borderColor: colors.border }]}>
           <View style={styles.summaryRow}><Text style={[styles.summaryText, { color: colors.muted }]}>{selectedCount} {selectedCount === 1 ? "card" : "cards"} selected</Text><Text style={[styles.summaryText, { color: colors.text }]}>FJ$ {total}</Text></View>

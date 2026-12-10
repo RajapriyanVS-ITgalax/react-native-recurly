@@ -17,12 +17,14 @@ const membership: ProfileDetail[] = [
     value: "Gold member · FJ$ 855.00 to Platinum",
     icon: "ribbon-outline",
     iconBackground: "#fff0c2",
+    href: "/rewards/tier",
   },
   {
     label: "Loyalty points",
     value: "12,480 points available",
     icon: "star-outline",
     iconBackground: "#dff3fa",
+    href: "/rewards",
   },
 ];
 

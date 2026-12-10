@@ -3,6 +3,8 @@ import { AppThemeProvider } from "@/components/common/AppTheme";
 import { CartProvider } from "@/components/common/CartContext";
 import { ProfileProvider } from "@/components/common/ProfileContext";
 import StartupSplash from "@/components/common/StartupSplash";
+import { RewardsProvider } from "@/components/rewards/RewardsContext";
+import { RecipientProvider } from "@/components/send-gift/RecipientContext";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
@@ -29,9 +31,13 @@ export default function RootLayout() {
     <AppThemeProvider>
       <CartProvider>
       <ProfileProvider>
+        <RecipientProvider>
+        <RewardsProvider>
         <StartupSplash>
           <Stack initialRouteName="(tabs)" screenOptions={{ headerShown: false }} />
         </StartupSplash>
+        </RewardsProvider>
+        </RecipientProvider>
       </ProfileProvider>
       </CartProvider>
     </AppThemeProvider>

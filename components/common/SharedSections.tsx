@@ -1,4 +1,6 @@
 import { useAppTheme } from "@/components/common/AppTheme";
+import { useRecipient } from "@/components/send-gift/RecipientContext";
+import { demoPeople } from "@/constant/demoPeople";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { Pressable, StyleSheet, Text, View } from "react-native";
@@ -38,18 +40,13 @@ export function SectionHeading({
   );
 }
 
-const people = [
-  { initials: "MT", name: "Mere", color: "#2188a2", online: true },
-  { initials: "JR", name: "Josefa", color: "#c6462b" },
-  { initials: "AK", name: "Ana", color: "#448758", online: true },
-  { initials: "PL", name: "Priya", color: "#70449b" },
-  { initials: "SN", name: "Sami", color: "#2764b1", online: true },
-  { initials: "LV", name: "Litia", color: "#a47718", online: true },
-  { initials: "RK", name: "Rajesh", color: "#a63669" },
-] as const;
+const people = demoPeople
+  .filter((person) => person.homeOrder !== null)
+  .sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0));
 
 export function PeopleSection() {
   const { colors } = useAppTheme();
+  const { setRecipient } = useRecipient();
   return (
     <View>
       <SectionHeading
@@ -59,32 +56,38 @@ export function PeopleSection() {
       ></SectionHeading>
       <View style={styles.people}>
         {people.map((person) => (
-          <View key={person.name} style={styles.person}>
+          <Pressable
+            key={person.name}
+            accessibilityRole="button"
+            accessibilityLabel={`Open conversation with             ${person.name}`}
+            onPress={() => {
+                          setRecipient({ id: `demo:${person.name}`, name: person.name, phone: person.phone, color: person.color });
+              router.push("/conversation");
+            }}
+            style={styles.person}
+          >
             <View
               style={[styles.personCircle, { backgroundColor: person.color }]}
             >
-              <Text style={styles.personInitials}>{person.initials}</Text>
-              {"online" in person && person.online ? (
+              <Text style={styles.personInitials}>{person.name.split(" ").map((part) => part[0]).join("")}</Text>
+              {person.online ? (
                 <View style={styles.online} />
               ) : null}
             </View>
             <Text style={[styles.personName, { color: colors.text }]}>
-              {person.name}
+              {person.name.split(" ")[0]}
             </Text>
-          </View>
+          </Pressable>
         ))}
-        <View style={styles.person}>
+        <Pressable accessibilityRole="button" accessibilityLabel="View all contacts" onPress={() => router.navigate("/send-gift")} style={styles.person}>
           <View style={[styles.personCircle, styles.viewAllCircle]}>
             <Ionicons name="person-add-outline" size={24} color="#103e58" />
           </View>
           <Text style={[styles.personName, { color: colors.text }]}>
-            Unavailable
+            View all
           </Text>
-        </View>
+        </Pressable>
       </View>
-      <Text style={[styles.demoNote, { color: colors.muted }]}>
-        Contacts and sending gifts are unavailable in this demo.
-      </Text>
     </View>
   );
 }

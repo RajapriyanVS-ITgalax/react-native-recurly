@@ -223,7 +223,7 @@ export function QuickActions() {
         router.navigate("/send-gift");
         break;
       case "Rewards":
-        router.navigate("/profile");
+        router.navigate("/rewards");
         break;
       case "Cart":
         router.push("/cart");

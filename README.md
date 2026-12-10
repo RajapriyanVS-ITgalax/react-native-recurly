@@ -42,8 +42,10 @@ On the Send gift tab, allow contacts access to search phone contacts by name or
 number. Contacts are read on the device and are not uploaded; refresh the list
 after changing contacts or permissions. Contacts added in the app are stored
 unencrypted on the device, separately from phone contacts. The On eGift list
-contains demo contacts; account matching, QR scanning, photos, chat, and gift
-sending are not implemented. Phone contacts are unavailable on the web. Custom native
+contains demo contacts. Conversations, automatic replies, and gift sending are
+simulated in React state for the current app session; nothing is delivered and
+demo cards are not deducted. Account matching, QR scanning, photos, real chat,
+and real gift transfers are not implemented. Phone contacts are unavailable on the web. Custom native
 builds need to be rebuilt after adding the contacts permission.
 
 Select a shop from Home or Shops to choose preset gift card values or enter a
