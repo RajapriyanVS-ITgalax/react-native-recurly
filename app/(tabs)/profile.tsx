@@ -1,8 +1,8 @@
 import appConfig from "@/app.json";
 import { useAppTheme } from "@/components/common/AppTheme";
 import { useProfile } from "@/components/common/ProfileContext";
-import AppearanceSettings from "@/components/profile/AppearanceSettings";
 import { HelpCard } from "@/components/common/SharedSections";
+import AppearanceSettings from "@/components/profile/AppearanceSettings";
 import ProfileDetailSection, {
   type ProfileDetail,
 } from "@/components/profile/ProfileDetailSection";
@@ -69,13 +69,24 @@ export default function ProfileScreen() {
   const { profile, error } = useProfile();
   const personalDetails: ProfileDetail[] = [
     { label: "Full name", value: profile.name, icon: "person-outline" },
-    { label: "Mobile number", value: profile.phone, icon: "phone-portrait-outline" },
+    {
+      label: "Mobile number",
+      value: profile.phone,
+      icon: "phone-portrait-outline",
+    },
     { label: "Email", value: profile.email, icon: "mail-outline" },
-    { label: "Date of birth", value: profile.birthDate, icon: "calendar-outline" },
+    {
+      label: "Date of birth",
+      value: profile.birthDate,
+      icon: "calendar-outline",
+    },
     { label: "Location", value: profile.location, icon: "location-outline" },
   ];
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: colors.secondary }]} edges={["top", "left", "right"]}>
+    <SafeAreaView
+      style={[styles.screen, { backgroundColor: colors.secondary }]}
+      edges={["top", "left", "right"]}
+    >
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
@@ -86,7 +97,14 @@ export default function ProfileScreen() {
           </View>
         </View>
         <ProfileSummary />
-        {error ? <Text accessibilityRole="alert" style={{ color: "#b75850", marginTop: 10 }}>{error}</Text> : null}
+        {error ? (
+          <Text
+            accessibilityRole="alert"
+            style={{ color: "#b75850", marginTop: 10 }}
+          >
+            {error}
+          </Text>
+        ) : null}
         <ProfileDetailSection
           title="PERSONAL DETAILS"
           items={personalDetails}
@@ -96,7 +114,15 @@ export default function ProfileScreen() {
         <ProfileDetailSection title="PREFERENCES" items={preferences} />
         <AppearanceSettings />
         <ProfileDetailSection title="HELP" items={help} />
-        <View style={[styles.logout, mode === "dark" && { backgroundColor: "#3d2425", borderColor: "#7d4847" }]}>
+        <View
+          style={[
+            styles.logout,
+            mode === "dark" && {
+              backgroundColor: "#3d2425",
+              borderColor: "#7d4847",
+            },
+          ]}
+        >
           <Ionicons name="log-out-outline" size={21} color="#b75850" />
           <Text style={styles.logoutText}>Log out unavailable in demo</Text>
         </View>
@@ -116,7 +142,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    marginBottom: 18,
+    marginBottom: 10,
   },
   back: {
     width: 48,

@@ -1,6 +1,6 @@
 import { SectionHeading } from "@/components/common/SharedSections";
 import { useAppTheme } from "@/components/common/AppTheme";
-import { shopImages } from "@/constant/shopImages";
+import { shops } from "@/constant/shops";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
@@ -13,63 +13,6 @@ import {
   Text,
   View,
 } from "react-native";
-
-const shops = [
-  {
-    name: "Fiji Flavours Restaurant",
-    initials: "FF",
-    category: "Food & Dining",
-    range: "FJ$ 10 – 100",
-    color: "#ed8418",
-    image: shopImages["Fiji Flavours Restaurant"],
-    favorite: true,
-  },
-  {
-    name: "The Gourmet Kitchen",
-    initials: "GK",
-    category: "Food & Dining",
-    range: "FJ$ 10 – 100",
-    color: "#28548d",
-    image: shopImages["The Gourmet Kitchen"],
-    favorite: false,
-  },
-  {
-    name: "Suva City Mall",
-    initials: "SC",
-    category: "Shopping",
-    range: "FJ$ 20 – 200",
-    color: "#16a192",
-    image: shopImages["Suva City Mall"],
-    favorite: true,
-  },
-  {
-    name: "Island Beauty Spa",
-    initials: "IB",
-    category: "Lifestyle",
-    range: "FJ$ 25 – 150",
-    color: "#df4d5b",
-    image: shopImages["Island Beauty Spa"],
-    favorite: true,
-  },
-  {
-    name: "Fiji Travel & Tours",
-    initials: "FT",
-    category: "Lifestyle",
-    range: "FJ$ 50 – 250",
-    color: "#2b78d5",
-    image: shopImages["Fiji Travel & Tours"],
-    favorite: false,
-  },
-  {
-    name: "Spice Island Café",
-    initials: "SI",
-    category: "Food & Dining",
-    range: "FJ$ 10 – 80",
-    color: "#ed8d19",
-    image: shopImages["Spice Island Café"],
-    favorite: false,
-  },
-] as const;
 
 const categories = ["All", "Food & Dining", "Shopping", "Lifestyle"] as const;
 type Category = (typeof categories)[number];
@@ -114,22 +57,9 @@ function ShopCard({
   const { colors } = useAppTheme();
   return (
     <View style={[styles.shop, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      <Pressable accessibilityRole="button" accessibilityLabel={`View ${shop.name} gift cards`} onPress={() => router.push({ pathname: "/shops/[name]", params: { name: shop.name } })}>
       <View style={styles.photoContainer}>
         <Image source={shop.image} style={styles.photo} resizeMode="cover" />
-        <Pressable
-          accessibilityRole="button"
-          accessibilityState={{ selected: favorite }}
-          accessibilityLabel={`${favorite ? "Remove" : "Add"} ${shop.name} ${favorite ? "from" : "to"} wishlist`}
-          onPress={onToggleFavorite}
-          hitSlop={8}
-          style={styles.heart}
-        >
-          <Ionicons
-            name={favorite ? "heart" : "heart-outline"}
-            size={18}
-            color={favorite ? "#e64d56" : "#1d5272"}
-          />
-        </Pressable>
       </View>
       <View style={styles.shopDetails}>
         <View style={[styles.initials, { backgroundColor: shop.color }]}>
@@ -139,9 +69,20 @@ function ShopCard({
           {shop.name}
         </Text>
         <Text style={[styles.shopMeta, { color: colors.muted }]} numberOfLines={2}>
-          {shop.category} · {shop.range}
+          {shop.category} · FJ$ {shop.min} – {shop.max}
         </Text>
       </View>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityState={{ selected: favorite }}
+        accessibilityLabel={`${favorite ? "Remove" : "Add"} ${shop.name} ${favorite ? "from" : "to"} wishlist`}
+        onPress={onToggleFavorite}
+        hitSlop={8}
+        style={styles.heart}
+      >
+        <Ionicons name={favorite ? "heart" : "heart-outline"} size={18} color={favorite ? "#e64d56" : "#1d5272"} />
+      </Pressable>
     </View>
   );
 }

@@ -1,5 +1,6 @@
 import "@/global.css";
 import { AppThemeProvider } from "@/components/common/AppTheme";
+import { CartProvider } from "@/components/common/CartContext";
 import { ProfileProvider } from "@/components/common/ProfileContext";
 import StartupSplash from "@/components/common/StartupSplash";
 import { useFonts } from "expo-font";
@@ -26,11 +27,13 @@ export default function RootLayout() {
   }
   return (
     <AppThemeProvider>
+      <CartProvider>
       <ProfileProvider>
         <StartupSplash>
           <Stack initialRouteName="(tabs)" screenOptions={{ headerShown: false }} />
         </StartupSplash>
       </ProfileProvider>
+      </CartProvider>
     </AppThemeProvider>
   );
 }

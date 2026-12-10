@@ -1,33 +1,55 @@
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { useAppTheme } from "@/components/common/AppTheme";
-import { profileInitials, useProfile } from "@/components/common/ProfileContext";
+import {
+  profileInitials,
+  useProfile,
+} from "@/components/common/ProfileContext";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 
 export function GiftHeader() {
-  const { colors } = useAppTheme();
   const { profile } = useProfile();
   return (
     <View style={styles.header}>
       <View style={styles.headerCopy}>
-        <Text style={[styles.greeting, { color: colors.text }]}>Bula, {profile.name.trim().split(/\s+/)[0]}!</Text>
-        <Text style={[styles.subtitle, { color: colors.muted }]}>Your gift cards, all in one place</Text>
-        <View style={styles.goldBadge}>
+        <Image
+          source={require("@/assets/images/splash/logo-trimmed.png")}
+          accessibilityLabel="eGift"
+          resizeMode="contain"
+          style={styles.headerLogo}
+        />
+        {/* <Text style={[styles.subtitle, { color: colors.muted }]}>
+          Your gift cards, all in one place
+        </Text> */}
+        {/* <View style={styles.goldBadge}>
           <Ionicons name="ribbon-outline" size={14} color="#714b00" />
           <Text style={styles.goldBadgeText}>Gold member</Text>
-        </View>
+        </View> */}
       </View>
       <View style={styles.headerActions}>
-        <View accessibilityLabel="Cart unavailable in demo" style={styles.headerIcon}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open cart"
+          onPress={() => router.push("/cart")}
+          style={styles.headerIcon}
+        >
           <Ionicons name="cart-outline" size={21} color="#103e58" />
-          <Text style={styles.headerUnavailable}>Soon</Text>
-        </View>
-        <View accessibilityLabel="Notifications unavailable in demo" style={styles.headerIcon}>
+        </Pressable>
+        <View
+          accessibilityLabel="Notifications unavailable in demo"
+          style={styles.headerIcon}
+        >
           <Ionicons name="notifications-outline" size={21} color="#103e58" />
           <Text style={styles.headerUnavailable}>Soon</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="Open profile" onPress={() => router.navigate("/profile")} style={styles.avatar}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open profile"
+          onPress={() => router.navigate("/profile")}
+          style={styles.avatar}
+        >
           <Text style={styles.avatarText}>{profileInitials(profile.name)}</Text>
         </Pressable>
       </View>
@@ -37,15 +59,28 @@ export function GiftHeader() {
 
 export function GiftBalance() {
   const [visible, setVisible] = useState(false);
+  const { profile } = useProfile();
 
   return (
-    <View style={styles.balance}>
+    <LinearGradient
+      colors={["#ffdd7d", "#efb629", "#d9950c"]}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 1 }}
+      style={styles.balance}
+    >
       <View style={styles.balanceWave} />
-      <View style={styles.balanceGreen} />
+      <View style={styles.balanceShape} />
       <View style={styles.balanceTop}>
-        <Text style={styles.balanceLabel}>Total gift card balance</Text>
-        <Text style={styles.brand}>eGift</Text>
+        <Text style={styles.greeting} numberOfLines={1}>
+          <Text style={styles.greetingSalutation}>Bula, </Text>
+          {profile.name.trim().split(/\s+/)[0]}!
+        </Text>
+        <View style={styles.balanceMember}>
+          <Ionicons name="ribbon-outline" size={16} color="#ffdb72" />
+          <Text style={styles.balanceMemberText}>Gold member</Text>
+        </View>
       </View>
+      <Text style={styles.balanceLabel}>Gift Card Balance</Text>
       <View style={styles.balanceRow}>
         <Text style={styles.balanceAmount}>
           {visible ? "FJ$ 2,145.00" : "FJ$ ••••••"}
@@ -61,43 +96,68 @@ export function GiftBalance() {
           <Ionicons
             name={visible ? "eye-off-outline" : "eye-outline"}
             size={21}
-            color="white"
+            color="#2a1c00"
           />
         </Pressable>
+      </View>
+      <View style={styles.pointsRow}>
+        <View style={styles.pointsIcon}>
+          <Ionicons name="star" size={15} color="#ffd66c" />
+        </View>
+        <Text style={styles.pointsText}>12,480 points available</Text>
       </View>
       <View style={styles.badges}>
         <Text style={styles.activeBadge}>6 active cards</Text>
         <Text style={styles.expiringBadge}>1 expiring soon</Text>
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 export function MemberCard() {
   const { colors } = useAppTheme();
   return (
-    <View style={[styles.member, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <View style={styles.memberTop}>
-        <View style={styles.memberIcon}>
-          <Ionicons name="ribbon-outline" size={23} color="#fff" />
-        </View>
-        <View style={styles.memberCopy}>
-          <Text style={[styles.memberTitle, { color: colors.text }]}>Gold member</Text>
-          <Text style={[styles.memberSubtitle, { color: colors.muted }]}>12,480 points available</Text>
-        </View>
-        <Pressable accessibilityRole="button" accessibilityLabel="View membership details in profile" onPress={() => router.navigate("/profile")}>
-          <Text style={[styles.link, { color: colors.accent }]}>Details ›</Text>
-        </Pressable>
-      </View>
-      <View style={styles.progress}>
-        <View style={styles.progressFill} />
-      </View>
-      <Text style={[styles.memberNote, { color: colors.muted }]}>
-        <Text style={[styles.memberStrong, { color: colors.text }]}>FJ$ 855.00</Text> more to reach{" "}
-        <Text style={[styles.memberStrong, { color: colors.text }]}>Platinum</Text> · FJ$ 2,145.00 spent
-        in 12 months
-      </Text>
-    </View>
+    <></>
+    // <View
+    //   style={[
+    //     styles.member,
+    //     { backgroundColor: colors.surface, borderColor: colors.border },
+    //   ]}
+    // >
+    //   <View style={styles.memberTop}>
+    //     <View style={styles.memberIcon}>
+    //       <Ionicons name="ribbon-outline" size={23} color="#fff" />
+    //     </View>
+    //     <View style={styles.memberCopy}>
+    //       <Text style={[styles.memberTitle, { color: colors.text }]}>
+    //         Gold member
+    //       </Text>
+    //       <Text style={[styles.memberSubtitle, { color: colors.muted }]}>
+    //         12,480 points available
+    //       </Text>
+    //     </View>
+    //     <Pressable
+    //       accessibilityRole="button"
+    //       accessibilityLabel="View membership details in profile"
+    //       onPress={() => router.navigate("/profile")}
+    //     >
+    //       <Text style={[styles.link, { color: colors.accent }]}>Details ›</Text>
+    //     </Pressable>
+    //   </View>
+    //   <View style={styles.progress}>
+    //     <View style={styles.progressFill} />
+    //   </View>
+    //   <Text style={[styles.memberNote, { color: colors.muted }]}>
+    //     <Text style={[styles.memberStrong, { color: colors.text }]}>
+    //       FJ$ 855.00
+    //     </Text>{" "}
+    //     more to reach{" "}
+    //     <Text style={[styles.memberStrong, { color: colors.text }]}>
+    //       Platinum
+    //     </Text>{" "}
+    //     · FJ$ 2,145.00 spent in 12 months
+    //   </Text>
+    // </View>
   );
 }
 
@@ -165,24 +225,49 @@ export function QuickActions() {
       case "Rewards":
         router.navigate("/profile");
         break;
+      case "Cart":
+        router.push("/cart");
+        break;
     }
   }
 
   return (
     <View style={styles.actions}>
       {actions.map((action) => {
-        const available = ["Send gift", "Shops", "Rewards"].includes(action.label);
+        const available = ["Send gift", "Shops", "Rewards", "Cart"].includes(
+          action.label,
+        );
         return (
-        <Pressable key={action.label} accessibilityRole="button" accessibilityLabel={available ? action.label : `${action.label}, unavailable in demo`} accessibilityState={{ disabled: !available }} disabled={!available} onPress={() => navigateToAction(action.label)} style={styles.action}>
-          <View
-            style={[styles.actionIcon, { backgroundColor: action.background }]}
+          <Pressable
+            key={action.label}
+            accessibilityRole="button"
+            accessibilityLabel={
+              available ? action.label : `${action.label}, unavailable in demo`
+            }
+            accessibilityState={{ disabled: !available }}
+            disabled={!available}
+            onPress={() => navigateToAction(action.label)}
+            style={styles.action}
           >
-            <Ionicons name={action.icon} size={24} color={action.color} />
-          </View>
-          <Text style={[styles.actionLabel, { color: colors.text }]}>{action.label}</Text>
-          {!available ? <Text style={[styles.unavailable, { color: colors.muted }]}>Unavailable</Text> : null}
-        </Pressable>
-      )})}
+            <View
+              style={[
+                styles.actionIcon,
+                { backgroundColor: action.background },
+              ]}
+            >
+              <Ionicons name={action.icon} size={24} color={action.color} />
+            </View>
+            <Text style={[styles.actionLabel, { color: colors.text }]}>
+              {action.label}
+            </Text>
+            {!available ? (
+              <Text style={[styles.unavailable, { color: colors.muted }]}>
+                Unavailable
+              </Text>
+            ) : null}
+          </Pressable>
+        );
+      })}
     </View>
   );
 }
@@ -195,7 +280,15 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   headerCopy: { flex: 1, paddingRight: 8 },
-  greeting: { color: "#10405b", fontSize: 24, fontWeight: "700" },
+  headerLogo: { width: 108, height: 50 },
+  greeting: {
+    color: "#291d03",
+    fontSize: 19,
+    fontWeight: "800",
+    flex: 1,
+    marginRight: 8,
+  },
+  greetingSalutation: { color: "#664514", fontWeight: "600" },
   subtitle: { color: "#47687d", fontSize: 14, lineHeight: 17, marginTop: 2 },
   goldBadge: {
     flexDirection: "row",
@@ -231,44 +324,60 @@ const styles = StyleSheet.create({
   },
   avatarText: { color: "#fff", fontWeight: "700", fontSize: 15 },
   balance: {
-    backgroundColor: "#103d57",
-    borderRadius: 24,
-    minHeight: 170,
-    padding: 20,
-    justifyContent: "space-between",
+    borderRadius: 20,
+    minHeight: 200,
+    padding: 15,
     overflow: "hidden",
     borderWidth: 1,
-    borderColor: "#456c7e",
+    borderColor: "#f6d373",
   },
   balanceWave: {
     position: "absolute",
-    backgroundColor: "#087c9d",
+    backgroundColor: "#b77909",
     width: "130%",
-    height: 95,
+    height: 44,
     borderRadius: 100,
-    bottom: -65,
+    bottom: -26,
     left: "-10%",
-    transform: [{ rotate: "2deg" }],
+    transform: [{ rotate: "-2deg" }],
   },
-  balanceGreen: {
+  balanceShape: {
     position: "absolute",
-    backgroundColor: "#348264",
-    width: 160,
-    height: 65,
-    borderRadius: 80,
-    top: 4,
-    right: -52,
-    transform: [{ rotate: "-34deg" }],
+    backgroundColor: "#754b05",
+    width: 145,
+    height: 115,
+    borderRadius: 65,
+    top: -38,
+    right: -38,
+    transform: [{ rotate: "28deg" }],
   },
   balanceTop: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    gap: 8,
   },
-  balanceLabel: { color: "#d2e7f2", fontSize: 13, fontWeight: "700" },
+  balanceMember: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    backgroundColor: "#483100",
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "#f8d774",
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+  },
+  balanceMemberText: { color: "#ffdd79", fontSize: 11, fontWeight: "700" },
+  balanceLabel: {
+    color: "#241a05",
+    fontSize: 15,
+    fontWeight: "600",
+    marginTop: 8,
+  },
   brand: {
     color: "#fff",
-    fontSize: 20,
+    fontSize: 18,
     fontWeight: "800",
     fontStyle: "italic",
   },
@@ -276,11 +385,12 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 10,
-    marginVertical: 16,
+    marginTop: 3,
+    marginBottom: 7,
   },
   balanceAmount: {
-    color: "#fff",
-    fontSize: 34,
+    color: "#211800",
+    fontSize: 24,
     fontWeight: "700",
     letterSpacing: 1,
     flexShrink: 1,
@@ -289,14 +399,34 @@ const styles = StyleSheet.create({
     width: 43,
     height: 43,
     borderRadius: 13,
-    backgroundColor: "#47748b",
+    backgroundColor: "#b7801480",
     alignItems: "center",
     justifyContent: "center",
   },
-  badges: { flexDirection: "row", flexWrap: "wrap", gap: 6 },
+  pointsRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    marginBottom: 11,
+  },
+  pointsIcon: {
+    width: 22,
+    height: 22,
+    backgroundColor: "#483100",
+    borderRadius: 15,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pointsText: {
+    color: "#211800",
+    fontSize: 12,
+    fontWeight: "700",
+    flexShrink: 1,
+  },
+  badges: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
   activeBadge: {
-    color: "#fff",
-    backgroundColor: "#3186a5",
+    color: "#ffdf80",
+    backgroundColor: "#483100",
     borderRadius: 15,
     overflow: "hidden",
     paddingHorizontal: 10,
@@ -306,7 +436,7 @@ const styles = StyleSheet.create({
   },
   expiringBadge: {
     color: "#a64319",
-    backgroundColor: "#ffe7d4",
+    backgroundColor: "#fff8f4",
     borderRadius: 15,
     overflow: "hidden",
     paddingHorizontal: 10,
