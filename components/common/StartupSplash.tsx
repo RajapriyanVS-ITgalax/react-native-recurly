@@ -8,10 +8,10 @@ import {
   Animated,
   Easing,
   Platform,
-  StyleSheet,
   Text,
   View,
 } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 
 type Artwork = "background" | "gift" | "logo";
 const messageLines = ["The Perfect Gift for", "Every Occasion ♡"];

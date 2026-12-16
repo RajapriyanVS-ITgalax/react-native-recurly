@@ -6,12 +6,12 @@ import {
 } from "@/components/home/GiftHomeOverview";
 import { useAppTheme } from "@/components/common/AppTheme";
 import {
-  GiftAlert,
   GiftCardStats,
 } from "@/components/home/GiftHomeSections";
 import { HelpCard, PeopleSection } from "@/components/common/SharedSections";
 import GiftShopSection from "@/components/common/GiftShopSection";
-import { ScrollView, StyleSheet } from "react-native";
+import { ScrollView } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
@@ -26,7 +26,6 @@ export default function HomeScreen() {
         <GiftBalance />
         <MemberCard />
         <QuickActions />
-        <GiftAlert />
         <PeopleSection />
         <GiftCardStats />
         <GiftShopSection />

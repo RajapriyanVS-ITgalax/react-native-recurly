@@ -17,11 +17,12 @@ import {
   TextLink,
 } from "@/components/rewards/RewardsUI";
 import { rewardsProfile as profile } from "@/constant/rewards";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
 import type { Href } from "expo-router";
 import { router } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 const links: {
   icon: keyof typeof Ionicons.glyphMap;
@@ -297,27 +298,27 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 5,
   },
-  badgeText: { color: "#3a2600", fontWeight: "800", fontSize: 15 },
-  heroValue: { color: "#fff", fontSize: 46, fontWeight: "800", marginTop: 8 },
-  heroUnit: { fontSize: 20, fontWeight: "700", color: "#d6e6ee" },
-  heroNote: { color: "#d6e6ee", fontSize: 14, marginTop: 6 },
+  badgeText: { color: "#3a2600", fontWeight: "800", fontSize: 13 },
+  heroValue: { color: "#fff", fontSize: 40, fontWeight: "800", marginTop: 8 },
+  heroUnit: { fontSize: 14, fontWeight: "700", color: "#d6e6ee" },
+  heroNote: { color: "#d6e6ee", fontSize: 12, marginTop: 6 },
   strong: { color: "#fff", fontWeight: "800" },
   chips: { flexDirection: "row", gap: 8, marginTop: 14, flexWrap: "wrap" },
   chip: { borderRadius: 999, paddingHorizontal: 14, paddingVertical: 7 },
-  chipText: { color: "#fff", fontWeight: "800", fontSize: 14 },
+  chipText: { color: "#fff", fontWeight: "800", fontSize: 12 },
   actions: { flexDirection: "row", gap: 12 },
   stats: { flexDirection: "row", gap: 10 },
   stat: { flex: 1, padding: 12 },
-  statLabel: { fontSize: 13 },
-  statValue: { fontSize: 22, fontWeight: "800", marginVertical: 4 },
-  statNote: { fontSize: 13, lineHeight: 18 },
+  statLabel: { fontSize: 10 },
+  statValue: { fontSize: 20, fontWeight: "800", marginVertical: 4 },
+  statNote: { fontSize: 10, lineHeight: 18 },
   tierTop: {
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
     marginBottom: 14,
   },
-  tierTitle: { fontSize: 17, fontWeight: "800" },
+  tierTitle: { fontSize: 17, fontWeight: "600" },
   track: { height: 10, borderRadius: 5, overflow: "hidden", marginBottom: 10 },
   fill: { height: "100%", borderRadius: 5 },
   linksCard: { paddingVertical: 4 },
@@ -328,7 +329,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
   },
   activity: { flexDirection: "row", gap: 12, paddingVertical: 14 },
-  activityTitle: { fontSize: 15, fontWeight: "800", marginBottom: 4 },
+  activityTitle: { fontSize: 16, fontWeight: "600", marginBottom: 4 },
   activityEnd: { alignItems: "flex-end", gap: 6 },
   points: { fontSize: 20, fontWeight: "800" },
   underline: {

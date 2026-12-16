@@ -1,31 +1,11 @@
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { useAppTheme } from "@/components/common/AppTheme";
 import { SectionHeading } from "@/components/common/SharedSections";
+import { StyleSheet } from "@/constant/typography";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import type { ComponentProps } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 type IconName = ComponentProps<typeof Ionicons>["name"];
-
-export function GiftAlert() {
-  const { mode, colors } = useAppTheme();
-  return (
-    <Pressable accessibilityRole="button" accessibilityLabel="View gift from Mere" onPress={() => router.push({ pathname: "/gift-cards/[id]", params: { id: "1" } })} style={[styles.alert, mode === "dark" && { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <View style={styles.alertIcon}>
-        <Ionicons name="gift-outline" size={23} color="#fff" />
-      </View>
-      <View style={styles.alertCopy}>
-        <Text style={[styles.alertTitle, { color: colors.text }]}>Mere sent you a gift card</Text>
-        <Text style={[styles.alertSubtitle, { color: colors.muted }]}>
-          FJ$ 50 · Island Café · 5 min ago
-        </Text>
-      </View>
-      <View style={styles.viewBadge}>
-        <Text style={styles.viewText}>View</Text>
-      </View>
-    </Pressable>
-  );
-}
 
 const stats: {
   count: number;
@@ -55,13 +35,6 @@ const stats: {
     color: "#ff5a14",
     iconBackground: "#fff3e9",
   },
-  // {
-  //   count: 1,
-  //   title: "Scheduled",
-  //   icon: "calendar-outline",
-  //   color: "#944cff",
-  //   iconBackground: "#f4efff",
-  // },
   {
     count: 1,
     title: "Redeemed",
@@ -109,7 +82,12 @@ export function GiftCardStats() {
   return (
     <View>
       <SectionHeading title="My Gift Cards" action="" />
-      <Pressable accessibilityRole="button" accessibilityLabel="View all gift cards" onPress={() => router.navigate("/my-cards")} style={styles.allCards}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel="View all gift cards"
+        onPress={() => router.navigate("/my-cards")}
+        style={styles.allCards}
+      >
         <View style={styles.allCardsTop}>
           <View style={styles.allCardsIcon}>
             <Ionicons name="card-outline" size={21} color="#fff" />
@@ -160,34 +138,6 @@ export function GiftCardStats() {
 }
 
 const styles = StyleSheet.create({
-  alert: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    backgroundColor: "#fff0e5",
-    borderRadius: 18,
-    padding: 14,
-    borderWidth: 1,
-    borderColor: "#f4d0b6",
-  },
-  alertIcon: {
-    width: 40,
-    height: 40,
-    borderRadius: 12,
-    backgroundColor: "#da4e0e",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  alertCopy: { flex: 1 },
-  alertTitle: { color: "#103e58", fontSize: 13, fontWeight: "700" },
-  alertSubtitle: { color: "#5c788a", fontSize: 11, marginTop: 3 },
-  viewBadge: {
-    backgroundColor: "#104362",
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    borderRadius: 12,
-  },
-  viewText: { color: "#fff", fontSize: 12, fontWeight: "700" },
   allCards: {
     backgroundColor: "#154e60",
     borderRadius: 22,
@@ -275,5 +225,4 @@ const styles = StyleSheet.create({
   },
   redeemedCopy: { flex: 1 },
   redeemedSubtitle: { color: "#5c7898", fontSize: 12, marginTop: 2 },
-
 });

@@ -2,7 +2,8 @@ import GiftShopSection, { shopCategoryCount, shopCount } from "@/components/comm
 import { useAppTheme } from "@/components/common/AppTheme";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
-import { ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { ScrollView, Text, TextInput, View } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ShopsScreen() {

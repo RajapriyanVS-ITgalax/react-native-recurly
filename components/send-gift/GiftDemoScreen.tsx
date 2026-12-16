@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useAppTheme } from "@/components/common/AppTheme";
-import { ScrollView, StyleSheet, Text } from "react-native";
+import { ScrollView, Text } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function GiftDemoScreen({

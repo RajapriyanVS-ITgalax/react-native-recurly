@@ -4,10 +4,10 @@ import { router } from "expo-router";
 import {
   ImageBackground,
   Pressable,
-  StyleSheet,
   Text,
   View,
 } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 
 export default function WalletCardRow({ card }: { card: GiftCard }) {
   const image = card.unopened ? unopenedGiftImage : walletShopImages[card.shop];

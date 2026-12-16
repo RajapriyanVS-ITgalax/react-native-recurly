@@ -11,11 +11,11 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   View,
 } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 type Field = {

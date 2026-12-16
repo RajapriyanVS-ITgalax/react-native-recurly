@@ -8,7 +8,8 @@ import {
 } from "@/components/rewards/RewardsUI";
 import { rewardNotifications } from "@/constant/rewards";
 import { router } from "expo-router";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 
 export default function RewardsMessagesScreen() {
   const { colors } = useAppTheme();

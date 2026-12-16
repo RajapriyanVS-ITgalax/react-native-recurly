@@ -1,11 +1,15 @@
-import type { GiftCard, GiftCardStatus } from "@/constant/giftCards";
 import { useAppTheme } from "@/components/common/AppTheme";
+import type { GiftCard, GiftCardStatus } from "@/constant/giftCards";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 export type WalletFilter = "All" | GiftCardStatus;
 
-export const statusStyles: Record<GiftCardStatus, { color: string; background: string; border: string }> = {
+export const statusStyles: Record<
+  GiftCardStatus,
+  { color: string; background: string; border: string }
+> = {
   Purchased: { color: "#2457e7", background: "#eef4ff", border: "#d3e2ff" },
   Received: { color: "#008477", background: "#eafbf8", border: "#bbefe6" },
   Gifted: { color: "#c5440b", background: "#fff5eb", border: "#ffdfbd" },
@@ -34,8 +38,12 @@ export default function WalletFilters({
   return (
     <View>
       <View style={styles.heading}>
-        <Text style={[styles.headingTitle, { color: colors.text }]}>Filter by status</Text>
-        <Text style={[styles.headingMeta, { color: colors.muted }]}>{selected === "All" ? "Showing all" : selected}</Text>
+        <Text style={[styles.headingTitle, { color: colors.text }]}>
+          Filter by status
+        </Text>
+        <Text style={[styles.headingMeta, { color: colors.muted }]}>
+          {selected === "All" ? "Showing all" : selected}
+        </Text>
       </View>
       <Pressable
         accessibilityRole="button"
@@ -44,7 +52,9 @@ export default function WalletFilters({
         style={[styles.allCards, selected === "All" && styles.allSelected]}
       >
         <View style={styles.allTop}>
-          <View style={styles.allIcon}><Ionicons name="card-outline" size={20} color="#fff" /></View>
+          <View style={styles.allIcon}>
+            <Ionicons name="card-outline" size={20} color="#fff" />
+          </View>
           <View style={styles.allCopy}>
             <Text style={styles.allTitle}>All cards</Text>
             <Text style={styles.allSubtitle}>Tap any status to filter</Text>
@@ -54,7 +64,15 @@ export default function WalletFilters({
         <View style={styles.progress}>
           {statuses.map((status) => {
             const count = cards.filter((card) => card.status === status).length;
-            return count > 0 ? <View key={status} style={[styles.segment, { flex: count, backgroundColor: statusStyles[status].border }]} /> : null;
+            return count > 0 ? (
+              <View
+                key={status}
+                style={[
+                  styles.segment,
+                  { flex: count, backgroundColor: statusStyles[status].border },
+                ]}
+              />
+            ) : null;
           })}
         </View>
       </Pressable>
@@ -68,11 +86,24 @@ export default function WalletFilters({
               accessibilityRole="button"
               accessibilityState={{ selected: selected === status }}
               onPress={() => onSelect(status)}
-              style={[styles.filter, { backgroundColor: appearance.background, borderColor: appearance.border }, selected === status && { borderColor: appearance.color }]}
+              style={[
+                styles.filter,
+                {
+                  backgroundColor: appearance.background,
+                  borderColor: appearance.border,
+                },
+                selected === status && { borderColor: appearance.color },
+              ]}
             >
-              <View style={[styles.dot, { backgroundColor: appearance.color }]} />
-              <Text style={[styles.filterTitle, { color: colors.text }]}>{status}</Text>
-              <Text style={[styles.filterCount, { color: appearance.color }]}>{count}</Text>
+              <View
+                style={[styles.dot, { backgroundColor: appearance.color }]}
+              />
+              <Text style={[styles.filterTitle, { color: colors.text }]}>
+                {status}
+              </Text>
+              <Text style={[styles.filterCount, { color: appearance.color }]}>
+                {count}
+              </Text>
             </Pressable>
           );
         })}
@@ -82,13 +113,31 @@ export default function WalletFilters({
 }
 
 const styles = StyleSheet.create({
-  heading: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 8 },
+  heading: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 8,
+  },
   headingTitle: { color: "#10213c", fontSize: 14, fontWeight: "700" },
-  headingMeta: { color: "#41576e", fontSize: 11 },
-  allCards: { backgroundColor: "#003c49", borderRadius: 19, padding: 14, borderWidth: 2, borderColor: "transparent" },
+  headingMeta: { color: "#41576e", fontSize: 10 },
+  allCards: {
+    backgroundColor: "#003c49",
+    borderRadius: 19,
+    padding: 14,
+    borderWidth: 2,
+    borderColor: "transparent",
+  },
   allSelected: { borderColor: "#9bd5df" },
   allTop: { flexDirection: "row", alignItems: "center", gap: 12 },
-  allIcon: { width: 40, height: 40, borderRadius: 13, alignItems: "center", justifyContent: "center", backgroundColor: "#1d5e6f" },
+  allIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 13,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#1d5e6f",
+  },
   allCopy: { flex: 1 },
   allTitle: { color: "#fff", fontSize: 17, fontWeight: "700" },
   allSubtitle: { color: "#d9eff1", fontSize: 10, marginTop: 2 },
@@ -96,7 +145,17 @@ const styles = StyleSheet.create({
   progress: { flexDirection: "row", gap: 2, marginTop: 10 },
   segment: { height: 5, borderRadius: 3 },
   filters: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 9 },
-  filter: { width: "48%", flexGrow: 1, minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, borderRadius: 14, borderWidth: 1, paddingHorizontal: 12 },
+  filter: {
+    width: "48%",
+    flexGrow: 1,
+    minHeight: 44,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    borderRadius: 14,
+    borderWidth: 1,
+    paddingHorizontal: 12,
+  },
   dot: { width: 9, height: 9, borderRadius: 5 },
   filterTitle: { color: "#10213c", fontSize: 12, fontWeight: "600", flex: 1 },
   filterCount: { fontSize: 17, fontWeight: "700" },

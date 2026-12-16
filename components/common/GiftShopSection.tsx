@@ -1,18 +1,12 @@
-import { SectionHeading } from "@/components/common/SharedSections";
 import { useAppTheme } from "@/components/common/AppTheme";
+import { SectionHeading } from "@/components/common/SharedSections";
 import { shops } from "@/constant/shops";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import { createContext, useContext, useState } from "react";
-import {
-  Image,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Image, Pressable, ScrollView, Text, View } from "react-native";
 
 const categories = ["All", "Food & Dining", "Shopping", "Lifestyle"] as const;
 type Category = (typeof categories)[number];
@@ -56,22 +50,42 @@ function ShopCard({
 }) {
   const { colors } = useAppTheme();
   return (
-    <View style={[styles.shop, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <Pressable accessibilityRole="button" accessibilityLabel={`View ${shop.name} gift cards`} onPress={() => router.push({ pathname: "/shops/[name]", params: { name: shop.name } })}>
-      <View style={styles.photoContainer}>
-        <Image source={shop.image} style={styles.photo} resizeMode="cover" />
-      </View>
-      <View style={styles.shopDetails}>
-        <View style={[styles.initials, { backgroundColor: shop.color }]}>
-          <Text style={styles.initialsText}>{shop.initials}</Text>
+    <View
+      style={[
+        styles.shop,
+        { backgroundColor: colors.surface, borderColor: colors.border },
+      ]}
+    >
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`View ${shop.name} gift cards`}
+        onPress={() =>
+          router.push({
+            pathname: "/shops/[name]",
+            params: { name: shop.name },
+          })
+        }
+      >
+        <View style={styles.photoContainer}>
+          <Image source={shop.image} style={styles.photo} resizeMode="cover" />
         </View>
-        <Text style={[styles.shopName, { color: colors.text }]} numberOfLines={2}>
-          {shop.name}
-        </Text>
-        <Text style={[styles.shopMeta, { color: colors.muted }]} numberOfLines={2}>
-          {shop.category} · FJ$ {shop.min} – {shop.max}
-        </Text>
-      </View>
+        <View style={styles.shopDetails}>
+          <View style={[styles.initials, { backgroundColor: shop.color }]}>
+            <Text style={styles.initialsText}>{shop.initials}</Text>
+          </View>
+          <Text
+            style={[styles.shopName, { color: colors.text }]}
+            numberOfLines={2}
+          >
+            {shop.name}
+          </Text>
+          <Text
+            style={[styles.shopMeta, { color: colors.muted }]}
+            numberOfLines={2}
+          >
+            {shop.category} · FJ$ {shop.min} – {shop.max}
+          </Text>
+        </View>
       </Pressable>
       <Pressable
         accessibilityRole="button"
@@ -81,7 +95,11 @@ function ShopCard({
         hitSlop={8}
         style={styles.heart}
       >
-        <Ionicons name={favorite ? "heart" : "heart-outline"} size={18} color={favorite ? "#e64d56" : "#1d5272"} />
+        <Ionicons
+          name={favorite ? "heart" : "heart-outline"}
+          size={18}
+          color={favorite ? "#e64d56" : "#1d5272"}
+        />
       </Pressable>
     </View>
   );
@@ -160,7 +178,9 @@ export default function GiftShopSection({
         ))}
       </View>
       {visibleShops.length === 0 ? (
-        <Text style={[styles.empty, { color: colors.muted }]}>No shops found.</Text>
+        <Text style={[styles.empty, { color: colors.muted }]}>
+          No shops found.
+        </Text>
       ) : null}
     </View>
   );
@@ -227,6 +247,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     lineHeight: 17,
   },
-  shopMeta: { color: "#91a0ad", fontSize: 11, lineHeight: 15, marginTop: 3 },
+  shopMeta: { color: "#91a0ad", fontSize: 10, lineHeight: 15, marginTop: 3 },
   empty: { color: "#698395", fontSize: 14, paddingVertical: 20 },
 });

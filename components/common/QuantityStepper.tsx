@@ -1,5 +1,6 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 
 export default function QuantityStepper({ quantity, label, onChange }: {
   quantity: number;

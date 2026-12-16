@@ -1,7 +1,8 @@
 import { useAppTheme } from "@/components/common/AppTheme";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useRef, useState } from "react";
-import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export type AppContact = {

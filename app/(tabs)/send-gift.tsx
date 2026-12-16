@@ -15,11 +15,11 @@ import {
   Linking,
   Platform,
   Pressable,
-  StyleSheet,
   Text,
   TextInput,
   View,
 } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const appContactsKey = "send-gift-contacts";

@@ -1,12 +1,13 @@
 import {
-  profileInitials,
-  useProfile,
+    profileInitials,
+    useProfile,
 } from "@/components/common/ProfileContext";
 import { giftCards } from "@/constant/giftCards";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 export default function ProfileSummary() {
   const { profile } = useProfile();
@@ -157,5 +158,5 @@ const styles = StyleSheet.create({
     borderColor: "#fff2bf88",
   },
   statValue: { color: "#291d03", fontSize: 21, fontWeight: "700" },
-  statLabel: { color: "#4c3505", fontSize: 11, marginTop: 2 },
+  statLabel: { color: "#4c3505", fontSize: 10, marginTop: 2 },
 });

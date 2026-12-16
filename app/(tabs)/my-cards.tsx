@@ -1,28 +1,25 @@
-import WalletCardRow from "@/components/my-cards/WalletCardRow";
 import { useAppTheme } from "@/components/common/AppTheme";
-import WalletFilters, { type WalletFilter } from "@/components/my-cards/WalletFilters";
+import WalletCardRow from "@/components/my-cards/WalletCardRow";
+import WalletFilters, {
+    type WalletFilter,
+} from "@/components/my-cards/WalletFilters";
 import { giftCards } from "@/constant/giftCards";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { useState } from "react";
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
+import { Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const initialLimit = 8;
+const walletCards = giftCards.filter((card) => !card.unopened);
 
 export default function MyCardsScreen() {
   const { colors } = useAppTheme();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<WalletFilter>("All");
   const [showAll, setShowAll] = useState(false);
-  const filteredCards = giftCards.filter(
+  const filteredCards = walletCards.filter(
     (card) =>
       (status === "All" || card.status === status) &&
       card.shop.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
@@ -32,14 +29,19 @@ export default function MyCardsScreen() {
     : filteredCards.slice(0, initialLimit);
 
   return (
-    <SafeAreaView style={[styles.screen, { backgroundColor: colors.background }]} edges={["top", "left", "right"]}>
+    <SafeAreaView
+      style={[styles.screen, { backgroundColor: colors.background }]}
+      edges={["top", "left", "right"]}
+    >
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.content}
       >
         <View style={styles.header}>
           <View>
-            <Text style={[styles.title, { color: colors.text }]}>My gift cards</Text>
+            <Text style={[styles.title, { color: colors.text }]}>
+              My gift cards
+            </Text>
             {/* <Text style={styles.subtitle}>{giftCards.length} demo cards in wallet</Text> */}
           </View>
           <Pressable
@@ -51,7 +53,12 @@ export default function MyCardsScreen() {
             <Ionicons name="add" size={22} color="#fff" />
           </Pressable>
         </View>
-        <View style={[styles.search, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <View
+          style={[
+            styles.search,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
           <Ionicons name="search-outline" size={17} color={colors.muted} />
           <TextInput
             accessibilityLabel="Search by shop name"
@@ -67,7 +74,7 @@ export default function MyCardsScreen() {
           />
         </View>
         <WalletFilters
-          cards={giftCards}
+          cards={walletCards}
           selected={status}
           onSelect={(value) => {
             setStatus(value);
@@ -75,8 +82,12 @@ export default function MyCardsScreen() {
           }}
         />
         <View style={styles.listHeading}>
-          <Text style={[styles.listTitle, { color: colors.text }]}>All gift cards</Text>
-          <Text style={[styles.listCount, { color: colors.muted }]}>{visibleCards.length} shown</Text>
+          <Text style={[styles.listTitle, { color: colors.text }]}>
+            All gift cards
+          </Text>
+          <Text style={[styles.listCount, { color: colors.muted }]}>
+            {visibleCards.length} shown
+          </Text>
         </View>
         <View style={styles.grid}>
           {visibleCards.map((card) => (
@@ -84,7 +95,9 @@ export default function MyCardsScreen() {
           ))}
         </View>
         {filteredCards.length === 0 ? (
-          <Text style={[styles.empty, { color: colors.muted }]}>No gift cards found.</Text>
+          <Text style={[styles.empty, { color: colors.muted }]}>
+            No gift cards found.
+          </Text>
         ) : null}
         {!showAll && filteredCards.length > initialLimit ? (
           <Pressable
@@ -111,7 +124,7 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
   },
   title: { color: "#0d1b32", fontSize: 25, fontWeight: "700" },
-  subtitle: { color: "#41576e", fontSize: 11, marginTop: 4 },
+  subtitle: { color: "#41576e", fontSize: 10, marginTop: 4 },
   addButton: {
     width: 38,
     height: 38,
@@ -142,7 +155,7 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   listTitle: { color: "#10213c", fontSize: 14, fontWeight: "700" },
-  listCount: { color: "#41576e", fontSize: 11 },
+  listCount: { color: "#41576e", fontSize: 10 },
   grid: { flexDirection: "row", flexWrap: "wrap", gap: 10 },
   empty: { color: "#526e81", fontSize: 13, paddingVertical: 16 },
   more: { alignItems: "center", padding: 12 },

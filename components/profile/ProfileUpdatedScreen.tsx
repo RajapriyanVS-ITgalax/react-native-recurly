@@ -2,7 +2,8 @@ import { useAppTheme } from "@/components/common/AppTheme";
 import { useProfile } from "@/components/common/ProfileContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Redirect, router } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ProfileUpdatedScreen() {

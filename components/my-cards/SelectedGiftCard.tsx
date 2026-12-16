@@ -1,14 +1,9 @@
 import type { GiftCard } from "@/constant/giftCards";
 import { unopenedGiftImage, walletShopImages } from "@/constant/shopImages";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
-import {
-  ImageBackground,
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { ImageBackground, Pressable, Text, View } from "react-native";
 
 export default function SelectedGiftCard({ card }: { card: GiftCard }) {
   const image = card.unopened
@@ -199,7 +194,7 @@ const styles = StyleSheet.create({
   },
   redeemText: {
     color: "#fff",
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: "700",
   },
   gift: {
@@ -215,7 +210,7 @@ const styles = StyleSheet.create({
   },
   giftText: {
     color: "#103e58",
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: "700",
   },
 });

@@ -1,9 +1,10 @@
 import { useAppTheme } from "@/components/common/AppTheme";
 import { useRecipient } from "@/components/send-gift/RecipientContext";
 import { demoPeople } from "@/constant/demoPeople";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 export function SectionHeading({
   title,
@@ -61,7 +62,12 @@ export function PeopleSection() {
             accessibilityRole="button"
             accessibilityLabel={`Open conversation with             ${person.name}`}
             onPress={() => {
-                          setRecipient({ id: `demo:${person.name}`, name: person.name, phone: person.phone, color: person.color });
+              setRecipient({
+                id: `demo:${person.name}`,
+                name: person.name,
+                phone: person.phone,
+                color: person.color,
+              });
               router.push("/conversation");
             }}
             style={styles.person}
@@ -69,17 +75,25 @@ export function PeopleSection() {
             <View
               style={[styles.personCircle, { backgroundColor: person.color }]}
             >
-              <Text style={styles.personInitials}>{person.name.split(" ").map((part) => part[0]).join("")}</Text>
-              {person.online ? (
-                <View style={styles.online} />
-              ) : null}
+              <Text style={styles.personInitials}>
+                {person.name
+                  .split(" ")
+                  .map((part) => part[0])
+                  .join("")}
+              </Text>
+              {person.online ? <View style={styles.online} /> : null}
             </View>
             <Text style={[styles.personName, { color: colors.text }]}>
               {person.name.split(" ")[0]}
             </Text>
           </Pressable>
         ))}
-        <Pressable accessibilityRole="button" accessibilityLabel="View all contacts" onPress={() => router.navigate("/send-gift")} style={styles.person}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="View all contacts"
+          onPress={() => router.navigate("/send-gift")}
+          style={styles.person}
+        >
           <View style={[styles.personCircle, styles.viewAllCircle]}>
             <Ionicons name="person-add-outline" size={24} color="#103e58" />
           </View>
@@ -95,7 +109,10 @@ export function PeopleSection() {
 export function HelpCard() {
   const { mode, colors } = useAppTheme();
   return (
-    <View
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Open Help and Support"
+      onPress={() => router.push("/support")}
       style={[
         styles.help,
         mode === "dark" && { backgroundColor: colors.surface },
@@ -109,10 +126,11 @@ export function HelpCard() {
           Need help?
         </Text>
         <Text style={[styles.alertSubtitle, { color: colors.muted }]}>
-          Help is unavailable in this demo
+          FAQs, live chat and tickets
         </Text>
       </View>
-    </View>
+      <Ionicons name="chevron-forward" size={20} color={colors.muted} />
+    </Pressable>
   );
 }
 
@@ -150,9 +168,9 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: "#fff",
   },
-  personName: { color: "#135374", fontSize: 11, marginTop: 6 },
+  personName: { color: "#135374", fontSize: 10, marginTop: 6 },
   viewAllCircle: { backgroundColor: "#f5faff", borderColor: "#b7d5e4" },
-  demoNote: { fontSize: 11, marginTop: 12 },
+  demoNote: { fontSize: 10, marginTop: 12 },
   help: {
     flexDirection: "row",
     alignItems: "center",
@@ -172,5 +190,5 @@ const styles = StyleSheet.create({
   },
   alertCopy: { flex: 1 },
   alertTitle: { color: "#103e58", fontSize: 13, fontWeight: "700" },
-  alertSubtitle: { color: "#5c788a", fontSize: 11, marginTop: 3 },
+  alertSubtitle: { color: "#5c788a", fontSize: 10, marginTop: 3 },
 });

@@ -1,40 +1,14 @@
 import { useAppTheme } from "@/components/common/AppTheme";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import type { ReactNode } from "react";
 import type { StyleProp, TextStyle, ViewStyle } from "react-native";
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet as RNStyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-const FONT_SCALE = 0.85;
-
-// Rewards screens share one scale so type size can be tuned in a single place.
-export const StyleSheet = {
-  ...RNStyleSheet,
-  create<T extends RNStyleSheet.NamedStyles<T> | RNStyleSheet.NamedStyles<any>>(
-    styles: T & RNStyleSheet.NamedStyles<any>,
-  ): T {
-    const scaled = Object.fromEntries(
-      Object.entries(styles).map(([key, style]) => {
-        const font = (style as TextStyle).fontSize;
-        return [
-          key,
-          font
-            ? { ...(style as object), fontSize: Math.round(font * FONT_SCALE) }
-            : style,
-        ];
-      }),
-    );
-    return RNStyleSheet.create(scaled) as unknown as T;
-  },
-};
+export { StyleSheet };
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -446,7 +420,10 @@ export function Divider() {
 export function HelpRow() {
   const { colors } = useAppTheme();
   return (
-    <View
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel="Open Help and Support"
+      onPress={() => router.push("/support")}
       style={[
         styles.help,
         { backgroundColor: colors.surface, borderColor: colors.border },
@@ -466,14 +443,11 @@ export function HelpRow() {
           Chat, call or raise a ticket
         </Text>
       </View>
-      <View
-        style={styles.helpAction}
-        accessibilityLabel="Get help, unavailable"
-      >
+      <View style={styles.helpAction}>
         <Text style={[styles.link, { color: colors.accent }]}>Get help</Text>
         <Ionicons name="chevron-forward" size={16} color={colors.accent} />
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -531,7 +505,7 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 18,
   },
-  primaryText: { color: "#fff", fontSize: 17, fontWeight: "800" },
+  primaryText: { color: "#fff", fontSize: 14, fontWeight: "800" },
   disabled: { opacity: 0.5 },
   secondary: {
     minHeight: 56,
@@ -543,7 +517,7 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingHorizontal: 18,
   },
-  secondaryText: { fontSize: 16, fontWeight: "800" },
+  secondaryText: { fontSize: 14, fontWeight: "800" },
   darkWrap: { alignSelf: "center" },
   dark: {
     minHeight: 44,

@@ -7,8 +7,10 @@ import ProfileDetailSection, {
   type ProfileDetail,
 } from "@/components/profile/ProfileDetailSection";
 import ProfileSummary from "@/components/profile/ProfileSummary";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { router } from "expo-router";
+import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 const membership: ProfileDetail[] = [
@@ -56,8 +58,9 @@ const preferences: ProfileDetail[] = [
 const help: ProfileDetail[] = [
   {
     label: "Help & support",
-    value: "Unavailable in this demo",
+    value: "FAQs, live chat and tickets",
     icon: "help-circle-outline",
+    href: "/support",
   },
   {
     label: "Terms & privacy",
@@ -69,6 +72,16 @@ const help: ProfileDetail[] = [
 export default function ProfileScreen() {
   const { mode, colors } = useAppTheme();
   const { profile, error } = useProfile();
+  function confirmLogout() {
+    Alert.alert("Log out", "Are you sure you want to logout?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Log out",
+        style: "destructive",
+        onPress: () => router.replace("/(auth)/login"),
+      },
+    ]);
+  }
   const personalDetails: ProfileDetail[] = [
     { label: "Full name", value: profile.name, icon: "person-outline" },
     {
@@ -116,7 +129,10 @@ export default function ProfileScreen() {
         <ProfileDetailSection title="PREFERENCES" items={preferences} />
         <AppearanceSettings />
         <ProfileDetailSection title="HELP" items={help} />
-        <View
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Log out"
+          onPress={confirmLogout}
           style={[
             styles.logout,
             mode === "dark" && {
@@ -126,8 +142,8 @@ export default function ProfileScreen() {
           ]}
         >
           <Ionicons name="log-out-outline" size={21} color="#b75850" />
-          <Text style={styles.logoutText}>Log out unavailable in demo</Text>
-        </View>
+          <Text style={styles.logoutText}>Log out</Text>
+        </Pressable>
         <Text style={[styles.version, { color: colors.muted }]}>
           eGift · Version {appConfig.expo.version}
         </Text>
@@ -157,7 +173,7 @@ const styles = StyleSheet.create({
     borderColor: "#dce9ef",
   },
   title: { color: "#103e58", fontSize: 24, fontWeight: "800" },
-  demo: { color: "#698395", fontSize: 11, marginTop: 2 },
+  demo: { color: "#698395", fontSize: 10, marginTop: 2 },
   logout: {
     flexDirection: "row",
     alignItems: "center",

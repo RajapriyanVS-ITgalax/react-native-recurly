@@ -16,11 +16,12 @@ import {
   earnSteps,
   rewardsProfile as profile,
 } from "@/constant/rewards";
+import { StyleSheet } from "@/constant/typography";
 import { LinearGradient } from "expo-linear-gradient";
 import type { Href } from "expo-router";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
 
 const filters = ["All", "Purchases", "Bonus offers", "Referrals"] as const;
 
@@ -208,14 +209,14 @@ const styles = StyleSheet.create({
   ways: { fontSize: 22, marginBottom: 0 },
   filters: { gap: 10, paddingRight: 18 },
   filter: {
-    paddingHorizontal: 20,
-    height: 46,
+    paddingHorizontal: 15,
+    height: 30,
     borderRadius: 23,
     borderWidth: 1,
     alignItems: "center",
     justifyContent: "center",
   },
-  filterText: { fontSize: 15, fontWeight: "800" },
+  filterText: { fontSize: 12, fontWeight: "800" },
   offerTop: { flexDirection: "row", gap: 14 },
   logo: {
     width: 60,
@@ -227,7 +228,7 @@ const styles = StyleSheet.create({
   logoText: { color: "#fff", fontSize: 22, fontWeight: "800" },
   kindRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   kind: { fontSize: 12, fontWeight: "800", letterSpacing: 0.6 },
-  offerTitle: { fontSize: 18, fontWeight: "800", marginVertical: 2 },
+  offerTitle: { fontSize: 18, fontWeight: "700", marginVertical: 2 },
   rateBox: { flexDirection: "row", borderRadius: 14, padding: 14, gap: 12 },
   rateLabel: { fontSize: 13 },
   rateValue: { fontSize: 16, fontWeight: "800", marginTop: 3 },

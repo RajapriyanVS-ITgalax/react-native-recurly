@@ -3,7 +3,8 @@ import SelectedGiftCard from "@/components/my-cards/SelectedGiftCard";
 import { giftCards } from "@/constant/giftCards";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useLocalSearchParams } from "expo-router";
-import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Pressable, ScrollView, Text, View } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function GiftCardDetailScreen() {

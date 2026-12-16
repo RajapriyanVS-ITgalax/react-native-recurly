@@ -4,7 +4,8 @@ import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import { PlatformPressable } from "@react-navigation/elements";
 import { useLinkBuilder } from "@react-navigation/native";
 import type { ComponentProps } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const tabIcons: Record<string, ComponentProps<typeof Ionicons>["name"]> = {

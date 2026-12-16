@@ -3,11 +3,12 @@ import {
   profileInitials,
   useProfile,
 } from "@/components/common/ProfileContext";
+import { StyleSheet } from "@/constant/typography";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useState } from "react";
-import { Image, Pressable, StyleSheet, Text, View } from "react-native";
+import { Image, Pressable, Text, View } from "react-native";
 
 export function GiftHeader() {
   const { profile } = useProfile();
@@ -301,7 +302,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     marginTop: 7,
   },
-  goldBadgeText: { color: "#523600", fontSize: 11, fontWeight: "700" },
+  goldBadgeText: { color: "#523600", fontSize: 10, fontWeight: "700" },
   headerActions: { flexDirection: "row", alignItems: "center", gap: 5 },
   headerIcon: {
     width: 40,
@@ -368,7 +369,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 7,
   },
-  balanceMemberText: { color: "#ffdd79", fontSize: 11, fontWeight: "700" },
+  balanceMemberText: { color: "#ffdd79", fontSize: 10, fontWeight: "700" },
   balanceLabel: {
     color: "#241a05",
     fontSize: 15,
@@ -431,7 +432,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     paddingHorizontal: 10,
     paddingVertical: 5,
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: "700",
   },
   expiringBadge: {
@@ -441,7 +442,7 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     paddingHorizontal: 10,
     paddingVertical: 5,
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: "700",
   },
   member: {
@@ -495,6 +496,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  actionLabel: { color: "#155273", fontSize: 11, fontWeight: "600" },
+  actionLabel: { color: "#155273", fontSize: 10, fontWeight: "600" },
   unavailable: { fontSize: 9 },
 });

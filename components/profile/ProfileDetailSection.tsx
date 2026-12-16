@@ -3,7 +3,8 @@ import { useAppTheme } from "@/components/common/AppTheme";
 import { router } from "expo-router";
 import type { Href } from "expo-router";
 import type { ComponentProps } from "react";
-import { Pressable, StyleSheet, Switch, Text, View } from "react-native";
+import { Pressable, Switch, Text, View } from "react-native";
+import { StyleSheet } from "@/constant/typography";
 
 export type ProfileDetail = {
   label: string;
